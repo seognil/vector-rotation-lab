@@ -1,0 +1,121 @@
+:root {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #e7edf3;
+  background: #0b1014;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --panel-bg: rgba(10, 14, 18, 0.88);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --muted: rgba(231, 237, 243, 0.68);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+#app {
+  width: 100%;
+}
+
+.viewport-card {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  border: 0;
+  background: #0b1014;
+  overflow: hidden;
+}
+
+.scene-root {
+  width: 100%;
+  height: 100%;
+}
+
+.scene-root canvas {
+  display: block;
+}
+
+.hud {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  pointer-events: none;
+}
+
+.hud-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 320px;
+  padding: 8px 10px;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background: rgba(8, 12, 16, 0.72);
+  backdrop-filter: blur(10px);
+}
+
+.hud-row {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud span {
+  color: var(--muted);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hud strong {
+  font-size: 0.92rem;
+}
+
+.lil-gui.lil-root {
+  --background-color: var(--panel-bg);
+  --widget-color: rgba(255, 255, 255, 0.08);
+  --title-background-color: rgba(255, 255, 255, 0.06);
+  --title-text-color: #eef3f8;
+  --text-color: #eef3f8;
+  --number-color: #80d5ff;
+  --string-color: #eef3f8;
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  z-index: 10;
+  max-height: calc(100vh - 36px);
+}
+
+.lil-gui.lil-root > .lil-title {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .hud-inner {
+    min-width: 280px;
+  }
+
+  .lil-gui.lil-root {
+    top: 12px;
+    left: 12px;
+    max-height: calc(100vh - 24px);
+  }
+}
