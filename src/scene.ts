@@ -9,6 +9,7 @@ export class VectorScene {
   private readonly controls: OrbitControls;
   private readonly resizeObserver: ResizeObserver;
   private readonly unitCircle: THREE.LineLoop<THREE.BufferGeometry, THREE.LineBasicMaterial>;
+  private followPoint = false;
 
   constructor(host: HTMLElement) {
     this.host = host;
@@ -81,10 +82,18 @@ export class VectorScene {
     this.renderer.render(this.scene, this.camera);
   }
 
-  resetCamera(): void {
-    this.camera.position.set(7.4, 6.6, 7.8);
-    this.controls.target.set(0, 0, 0);
-    this.controls.update();
+  setFollowPoint(enabled: boolean): void {
+    this.followPoint = enabled;
+  }
+
+  syncFollowTarget(point: THREE.Vector3): void {
+    if (!this.followPoint) {
+      return;
+    }
+
+    const delta = point.clone().sub(this.controls.target);
+    this.controls.target.copy(point);
+    this.camera.position.add(delta);
   }
 
   dispose(): void {

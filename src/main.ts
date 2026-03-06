@@ -28,6 +28,7 @@ const world = new World(scene, simulation.trailLimit());
 
 const syncView = (): void => {
   world.sync(simulation.state);
+  scene.syncFollowTarget(simulation.state.point);
   hud.update(simulation.state);
 };
 
