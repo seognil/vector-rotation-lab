@@ -57,6 +57,21 @@ export class SimulationController {
     this.integrate(this.tickSize());
   }
 
+  applyMagnitudeChanges(): void {
+    this.state.vector.copy(
+      safeNormalizeToLength(this.state.vector, this.params.vectorMagnitude, new THREE.Vector3(0, 1, 0)),
+    );
+
+    const perpendicularDelta = projectPerpendicular(this.state.delta, this.state.vector);
+    this.state.delta.copy(
+      safeNormalizeToLength(perpendicularDelta, this.params.deltaMagnitude, stablePerpendicular(this.state.vector)),
+    );
+
+    this.state.secondDelta.copy(
+      computeSecondDelta(this.state.vector, this.state.delta, this.params.secondDeltaMagnitude),
+    );
+  }
+
   reset(): void {
     const nextVector = safeNormalizeToLength(
       new THREE.Vector3(this.params.initialVectorX, this.params.initialVectorY, this.params.initialVectorZ),

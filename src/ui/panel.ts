@@ -17,21 +17,25 @@ export function createPanel(options: CreatePanelOptions): GUI {
     simulation.reset();
     onChange();
   };
+  const applyMagnitudeChanges = (): void => {
+    simulation.applyMagnitudeChanges();
+    onChange();
+  };
 
   const vectorFolder = gui.addFolder("V");
   vectorFolder.add(params, "initialVectorX", -2, 2, 0.01).name("x").onFinishChange(resetSimulation);
   vectorFolder.add(params, "initialVectorY", -2, 2, 0.01).name("y").onFinishChange(resetSimulation);
   vectorFolder.add(params, "initialVectorZ", -2, 2, 0.01).name("z").onFinishChange(resetSimulation);
-  vectorFolder.add(params, "vectorMagnitude", 0, 2, 0.01).name("|V|").onChange(resetSimulation);
+  vectorFolder.add(params, "vectorMagnitude", 0, 2, 0.01).name("|V|").onChange(applyMagnitudeChanges);
 
   const deltaFolder = gui.addFolder("dV");
   deltaFolder.add(params, "initialDeltaX", -2, 2, 0.01).name("x").onFinishChange(resetSimulation);
   deltaFolder.add(params, "initialDeltaY", -2, 2, 0.01).name("y").onFinishChange(resetSimulation);
   deltaFolder.add(params, "initialDeltaZ", -2, 2, 0.01).name("z").onFinishChange(resetSimulation);
-  deltaFolder.add(params, "deltaMagnitude", 0, 2, 0.01).name("|dV|").onChange(resetSimulation);
+  deltaFolder.add(params, "deltaMagnitude", 0, 2, 0.01).name("|dV|").onChange(applyMagnitudeChanges);
 
   const secondDeltaFolder = gui.addFolder("ddV");
-  secondDeltaFolder.add(params, "secondDeltaMagnitude", 0, 2, 0.01).name("|ddV|").onChange(resetSimulation);
+  secondDeltaFolder.add(params, "secondDeltaMagnitude", 0, 2, 0.01).name("|ddV|").onChange(applyMagnitudeChanges);
 
   const simFolder = gui.addFolder("Simulation");
   simFolder.add(params, "ticksPerSecond", 1, 120, 1).name("ticks/sec");
